@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Summarizer Settings</title>
+  <style>
+    body {
+      width: 350px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .status {
+      padding: 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+    .success {
+      background-color: #e6f4ea;
+      color: #1e8e3e;
+    }
+    .error {
+      background-color: #fce8e6;
+      color: #d93025;
+    }
+    select, button, input {
+      padding: 8px;
+      border-radius: 4px;
+      border: 1px solid #dadce0;
+      font-size: 13px;
+    }
+    .input-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .input-group input[type="number"] {
+      width: 80px;
+    }
+    .input-group input[type="text"] {
+      flex: 1;
+    }
+    button {
+      background-color: #1a73e8;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    button:disabled {
+      background-color: #dadce0;
+      cursor: not-allowed;
+    }
+    button:hover:not(:disabled) {
+      background-color: #1557b0;
+    }
+    .title {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .description {
+      font-size: 13px;
+      color: #5f6368;
+      margin-bottom: 8px;
+    }
+    label {
+      font-size: 13px;
+      color: #202124;
+    }
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .checkbox-group input[type="checkbox"] {
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="section">
+      <div class="title">Email Summarizer Settings</div>
+      <div class="description">Configure your Ollama settings for Gmail summaries</div>
+    </div>
+
+    <div class="section">
+      <div id="status" class="status">Checking Ollama connection...</div>
+      <button id="test-connection">Test Connection</button>
+    </div>
+
+    <div class="section">
+      <label>Connection Settings:</label>
+      <div class="checkbox-group">
+        <input type="checkbox" id="use-https" name="use-https">
+        <label for="use-https">Use HTTPS</label>
+      </div>
+      <div class="input-group">
+        <input type="text" id="host" placeholder="Host" value="localhost">
+        <input type="number" id="port" placeholder="Port" value="11434">
+      </div>
+      <input type="text" id="api-key" placeholder="API Key (if required)">
+    </div>
+
+    <div class="section">
+      <label for="model-select">Model:</label>
+      <select id="model-select" disabled>
+        <option value="">Select a model</option>
+      </select>
+    </div>
+
+    <div class="section">
+      <button id="save-settings">Save Settings</button>
+    </div>
+  </div>
+  <script src="scripts/popup.js"></script>
+</body>
+</html> 

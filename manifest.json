@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Email Summarizer with Ollama",
+  "version": "1.0.4",
+  "description": "Summarize Gmail emails quickly using local AI with Ollama. Get concise, private email summaries without sending data to external servers.",
+  "author": "kchaitanya863@gmail.com",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:11434/*",
+    "http://localhost:11434/*",
+    "https://mail.google.com/*"
+  ],
+  "background": {
+    "service_worker": "scripts/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.google.com/*"
+      ],
+      "js": [
+        "scripts/gmail-content.js"
+      ],
+      "css": [
+        "styles/gmail-content.css"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' http://127.0.0.1:11434/ http://localhost:11434/"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Email Summarizer"
+  },
+  "homepage_url": "https://github.com/kchaitanya863/ollama-email-summary-chrome-extension",
+  "minimum_chrome_version": "88"
+}
